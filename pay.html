@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting to UPI</title>
+</head>
+<body>
+  <p>Redirecting to payment app…</p>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    const upi = params.get("upi");
+    const name = params.get("name");
+    const amount = params.get("amount");
+    const invoice = params.get("invoice");
+
+    if (upi && amount) {
+      const upiUrl =
+        "upi://pay" +
+        "?pa=" + encodeURIComponent(upi) +
+        "&pn=" + encodeURIComponent(name || "") +
+        "&am=" + encodeURIComponent(amount) +
+        "&cu=INR" +
+        "&tn=" + encodeURIComponent("Invoice " + (invoice || ""));
+
+      window.location.href = upiUrl;
+    } else {
+      document.body.innerHTML = "Invalid payment link.";
+    }
+  </script>
+</body>
+</html>
